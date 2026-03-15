@@ -1,26 +1,320 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-code-light: #F5F5F5;
+  --color-code-dark: #1a1a2e;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Fira Code", ui-monospace, monospace;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0a;
+  --border: rgba(0, 0, 0, 0.08);
+  --muted: rgba(0, 0, 0, 0.5);
+  --code-bg: #fafafa;
+  --editor-bg: #1F1F28;
+  --editor-fg: #DCD7BA;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --border: rgba(255, 255, 255, 0.08);
+  --muted: rgba(255, 255, 255, 0.5);
+  --code-bg: #111113;
+  --editor-bg: #1F1F28;
+  --editor-fg: #DCD7BA;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Kanagawa Theme — Editor Panel ── */
+.kanagawa {
+  background: var(--editor-bg);
+  color: var(--editor-fg);
+}
+
+.kanagawa .tok-keyword {
+  color: #957FB8;
+}
+
+.kanagawa .tok-fn {
+  color: #7E9CD8;
+}
+
+.kanagawa .tok-string {
+  color: #98BB6C;
+}
+
+.kanagawa .tok-number {
+  color: #D27E99;
+}
+
+.kanagawa .tok-comment {
+  color: #727169;
+  font-style: italic;
+}
+
+.kanagawa .tok-operator {
+  color: #C0A36E;
+}
+
+.kanagawa .tok-paren {
+  color: #9CABCA;
+}
+
+.kanagawa .tok-bool {
+  color: #FFA066;
+}
+
+.kanagawa .tok-builtin {
+  color: #7FB4CA;
+}
+
+/* ── Docs Code — Light uses GitHub-like, dark uses kanagawa-inspired ── */
+.brl-keyword {
+  color: #8250df;
+}
+.dark .brl-keyword {
+  color: #c4a7e7;
+}
+
+.brl-string {
+  color: #0a6640;
+}
+.dark .brl-string {
+  color: #a3be8c;
+}
+
+.brl-number {
+  color: #953800;
+}
+.dark .brl-number {
+  color: #e0a4b0;
+}
+
+.brl-comment {
+  color: #8b949e;
+  font-style: italic;
+}
+.dark .brl-comment {
+  color: #6b7280;
+}
+
+.brl-fn {
+  color: #0550ae;
+}
+.dark .brl-fn {
+  color: #89b4fa;
+}
+
+.brl-operator {
+  color: #636c76;
+}
+.dark .brl-operator {
+  color: #9ca0a9;
+}
+
+.brl-bool {
+  color: #cf6a00;
+}
+.dark .brl-bool {
+  color: #fab387;
+}
+
+.brl-builtin {
+  color: #0969da;
+}
+.dark .brl-builtin {
+  color: #89dceb;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Prose (docs content) ── */
+.prose h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.prose h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.prose h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: inherit;
+}
+
+.prose ul {
+  list-style-type: disc;
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose ul li {
+  margin-bottom: 0.25rem;
+  line-height: 1.75;
+}
+
+.prose ol {
+  list-style-type: decimal;
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose ol li {
+  margin-bottom: 0.25rem;
+  line-height: 1.75;
+}
+
+.prose a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border);
+}
+
+.prose a:hover {
+  text-decoration-color: var(--foreground);
+}
+
+.prose code {
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-weight: 500;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.prose table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--border);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prose table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose table tr:last-child td {
+  border-bottom: none;
+}
+
+.prose table tr:hover td {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.dark .prose table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(0, 0, 0, 0.12);
+  color: inherit;
+}
+
+.dark ::selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+}
+
+/* ── Transitions ── */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+.no-transition * {
+  transition: none !important;
 }
