@@ -82,12 +82,12 @@ const INSTALL_CMDS: Record<OsTab, { cmd: string; label: string }> = {
 #    ${RELEASE_URL}
 
 # 2. Create a folder and move the exe
-mkdir C:\\brainrot
-move brainrot.exe C:\\brainrot\\
+mkdir C:\\Users\\USERNAME\\brainrot
+move brainrot.exe C:\\Users\\USERNAME\\brainrot\\
 
-# 3. Add C:\\brainrot to your system PATH
+# 3. Add C:\\Users\\USERNAME\\brainrot to your system PATH
 #    Settings → System → About → Advanced System Settings
-#    → Environment Variables → Path → New → C:\\brainrot
+#    → Environment Variables → Path → New → C:\\Users\\USERNAME\\brainrot
 
 # 4. Open a new terminal and verify
 brainrot help`,
@@ -281,7 +281,12 @@ export default function HomePage(): React.ReactElement {
                 data-hero
                 className="w-full max-w-md opacity-0"
               >
-                <div className="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--code-bg)] font-mono text-sm">
+                <a
+                  href={RELEASE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--code-bg)] font-mono text-sm hover:border-[var(--foreground)]/30 transition-colors"
+                >
                   <Download size={14} className="text-[var(--muted)] shrink-0" strokeWidth={1.75} />
                   <code className="flex-1 truncate text-[var(--muted)]">
                     {osTab === "windows"
@@ -291,7 +296,7 @@ export default function HomePage(): React.ReactElement {
                   <span className="text-xs text-[var(--muted)] opacity-50 shrink-0 capitalize">
                     {osTab}
                   </span>
-                </div>
+                </a>
               </div>
 
               <div data-hero className="flex flex-wrap gap-3 justify-center opacity-0">
@@ -456,21 +461,22 @@ export default function HomePage(): React.ReactElement {
 
                 {/* Steps */}
                 <div className="mt-8 grid gap-4">
-                  <div className="flex gap-4 items-start">
+                  <a
+                    href={RELEASE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex gap-4 items-start p-3 -m-3 rounded-lg hover:bg-[var(--foreground)]/[0.03] transition-colors"
+                  >
                     <div className="w-7 h-7 rounded-full border border-[var(--border)] flex items-center justify-center shrink-0 text-xs font-mono font-bold text-[var(--muted)]">
                       1
                     </div>
                     <div>
                       <p className="text-sm font-medium">Download the binary</p>
                       <p className="text-sm text-[var(--muted)]">
-                        Go to{" "}
-                        <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--foreground)]">
-                          GitHub Releases
-                        </a>
-                        {" "}and download the exe for your OS.
+                        Go to GitHub Releases and download the exe for your OS.
                       </p>
                     </div>
-                  </div>
+                  </a>
                   <div className="flex gap-4 items-start">
                     <div className="w-7 h-7 rounded-full border border-[var(--border)] flex items-center justify-center shrink-0 text-xs font-mono font-bold text-[var(--muted)]">
                       2
@@ -479,7 +485,7 @@ export default function HomePage(): React.ReactElement {
                       <p className="text-sm font-medium">Move to a folder</p>
                       <p className="text-sm text-[var(--muted)]">
                         {osTab === "windows"
-                          ? "Create C:\\brainrot, move brainrot.exe there, and add C:\\brainrot to your system PATH."
+                          ? "Create C:\\Users\\USERNAME\\brainrot, move brainrot.exe there, and add it to your system PATH."
                           : "Move the binary to /usr/local/bin/ and make it executable with chmod +x."}
                       </p>
                     </div>

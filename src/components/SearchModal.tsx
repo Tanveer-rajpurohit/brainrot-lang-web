@@ -15,6 +15,7 @@ export const SearchModal = ({ onClose }: SearchModalProps): React.ReactElement =
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const prevQueryRef = useRef(query);
 
   const results = query.trim()
     ? allItems.filter((item) =>
@@ -22,13 +23,14 @@ export const SearchModal = ({ onClose }: SearchModalProps): React.ReactElement =
       )
     : allItems.slice(0, 8);
 
+  if (prevQueryRef.current !== query) {
+    prevQueryRef.current = query;
+    setActiveIdx(0);
+  }
+
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
-
-  useEffect(() => {
-    setActiveIdx(0);
-  }, [query]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>): void => {

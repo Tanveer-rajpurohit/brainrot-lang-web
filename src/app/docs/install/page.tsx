@@ -15,23 +15,23 @@ const HEADINGS = [
 ];
 
 const FOLDER_WIN = `# Create a dedicated folder for BrainRot
-mkdir C:\\brainrot`;
+mkdir C:\\Users\\USERNAME\\brainrot`;
 
 const MOVE_WIN = `# Move the downloaded exe into the folder
-move brainrot.exe C:\\brainrot\\`;
+move brainrot.exe C:\\Users\\USERNAME\\brainrot\\`;
 
 const PATH_WIN = `# Add to PATH via Settings:
 #   1. Open Settings → System → About → Advanced System Settings
 #   2. Click "Environment Variables"
 #   3. Under "System variables", find and select "Path"
 #   4. Click "Edit" → "New"
-#   5. Add: C:\\brainrot
+#   5. Add: C:\\Users\\USERNAME\\brainrot
 #   6. Click OK to save
 #
 # Or via PowerShell (run as Administrator):
 [System.Environment]::SetEnvironmentVariable(
     "Path",
-    $env:Path + ";C:\\brainrot",
+    $env:Path + ";C:\\Users\\USERNAME\\brainrot",
     [System.EnvironmentVariableTarget]::Machine
 )`;
 
