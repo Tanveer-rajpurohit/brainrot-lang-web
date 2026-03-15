@@ -116,7 +116,7 @@ export default function IntroductionPage(): React.ReactElement {
             <strong>Parsing</strong> — building a tree: <code>FuncDecl → VarDecl → PrintStmt → IfStmt</code>
           </li>
           <li>
-            <strong>Interpreting</strong> — calling <code>main()</code>, binding <code>name = "world"</code>,
+            <strong>Interpreting</strong> — calling <code>main()</code>, binding <code>name = &quot;world&quot;</code>,
             printing, then evaluating the condition.
           </li>
         </ol>

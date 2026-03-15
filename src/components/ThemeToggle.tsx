@@ -1,35 +1,41 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { type Theme, applyTheme, getStoredTheme, getSystemTheme } from "@/lib/theme";
 
-export const ThemeToggle = (): React.ReactElement => {
-  const [theme, setTheme] = useState<Theme>("light");
-  const [mounted, setMounted] = useState(false);
+function subscribeToTheme(callback: () => void): () => void {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
+function getThemeSnapshot(): Theme {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function getServerSnapshot(): Theme {
+  return "light";
+}
+
+export const ThemeToggle = (): React.ReactElement => {
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerSnapshot);
+  const initialized = useRef(false);
+
+  if (!initialized.current && typeof window !== "undefined") {
     const stored = getStoredTheme();
     const current = stored ?? getSystemTheme();
-    setTheme(current);
-    setMounted(true);
-  }, []);
+    if (current !== theme) {
+      applyTheme(current);
+    }
+    initialized.current = true;
+  }
 
   const toggle = (): void => {
     const next: Theme = theme === "light" ? "dark" : "light";
-    setTheme(next);
     applyTheme(next);
   };
-
-  if (!mounted) {
-    return (
-      <button
-        aria-label="Toggle theme"
-        className="w-8 h-8 flex items-center justify-center border border-[var(--border)] rounded-md"
-        disabled
-      />
-    );
-  }
 
   return (
     <button

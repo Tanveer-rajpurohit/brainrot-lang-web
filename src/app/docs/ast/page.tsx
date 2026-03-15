@@ -79,7 +79,7 @@ export default function ASTPage(): React.ReactElement {
               <tr><td><code>ContinueStatement</code></td><td>Statement</td><td><code>skip_this_one</code></td></tr>
               <tr><td><code>IntegerLiteral</code></td><td>Expression</td><td><code>42</code></td></tr>
               <tr><td><code>FloatLiteral</code></td><td>Expression</td><td><code>3.14</code></td></tr>
-              <tr><td><code>StringLiteral</code></td><td>Expression</td><td><code>"hello"</code></td></tr>
+              <tr><td><code>StringLiteral</code></td><td>Expression</td><td><code>&quot;hello&quot;</code></td></tr>
               <tr><td><code>BooleanLiteral</code></td><td>Expression</td><td><code>fr_fr</code> / <code>cap</code></td></tr>
               <tr><td><code>NilLiteral</code></td><td>Expression</td><td><code>ghosted</code></td></tr>
               <tr><td><code>ArrayLiteral</code></td><td>Expression</td><td><code>[1, 2, 3]</code></td></tr>

@@ -10,20 +10,6 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HERO_CODE = `let_him_cook fib(n) {
-    chat_is_this_real (n <= 1) {
-        take_this n
-    }
-    take_this fib(n - 1) + fib(n - 2)
-}
-
-let_him_cook main() {
-    say_my_name("=== Fibonacci ===")
-    run_it_back (trust_me_bro i = 0; i < 10; i += 1) {
-        say_my_name(fib(i))
-    }
-}`;
-
 const EDITOR_CODE = `trust_me_bro MAX = 100
 
 let_him_cook isPrime(n) {
@@ -141,17 +127,13 @@ function detectOs(): OsTab {
 }
 
 export default function HomePage(): React.ReactElement {
-  const [osTab, setOsTab] = useState<OsTab>("windows");
+  const [osTab, setOsTab] = useState<OsTab>(detectOs);
 
   const editorSectionRef = useRef<HTMLDivElement>(null);
   const editorWindowRef = useRef<HTMLDivElement>(null);
   const featuresRef = useRef<HTMLDivElement>(null);
   const installRef = useRef<HTMLDivElement>(null);
   const keywordsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setOsTab(detectOs());
-  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
