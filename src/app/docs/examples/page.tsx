@@ -3,11 +3,46 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { OnThisPage } from "@/components/OnThisPage";
 
 const HEADINGS = [
+  { id: "hello-world", text: "Hello World", level: 2 as const },
+  { id: "ifelse", text: "Conditionals", level: 2 as const },
+  { id: "loops", text: "Loops", level: 2 as const },
   { id: "fibonacci", text: "Fibonacci", level: 2 as const },
   { id: "fizzbuzz", text: "FizzBuzz", level: 2 as const },
   { id: "closures", text: "Closures", level: 2 as const },
   { id: "arrays", text: "Array Operations", level: 2 as const },
 ];
+
+const HELLO_CODE = `let_him_cook main() {
+    trust_me_bro name = "Walter White"
+    trust_me_bro age = 52
+    trust_me_bro alive = fr_fr
+
+    say_my_name("my name is " + name)
+}`;
+
+const IFELSE_CODE = `let_him_cook main() {
+    trust_me_bro score = 85
+
+    chat_is_this_real (score >= 90) {
+        say_my_name("S tier no cap W rizz")
+    } wait_hold_up (score >= 75) {
+        say_my_name("pretty mid ngl but you tried")
+    } wait_hold_up (score >= 60) {
+        say_my_name("sus ahh score fr")
+    } nah_bro {
+        say_my_name("massive L ratio bro ur cooked")
+    }
+}`;
+
+const FOR_CODE = `let_him_cook main() {
+    say_my_name("starting the grind fr fr")
+
+    run_it_back (trust_me_bro i = 0; i < 5; i += 1) {
+        say_my_name("done " + i)
+    }
+
+    say_my_name("grind complete W")
+}`;
 
 const FIB_CODE = `let_him_cook fib(n) {
     chat_is_this_real (n <= 1) {
@@ -72,7 +107,19 @@ export default function ExamplesPage(): React.ReactElement {
     <div className="flex gap-12 max-w-[960px] mx-auto">
       <article className="flex-1 min-w-0 prose">
         <h1>Examples</h1>
-        <p>Complete working programs that demonstrate BrainRot Lang features.</p>
+        <p>Complete working programs that demonstrate BrainRot Lang features. These are actual working test scripts transcribed from the core compiler repository.</p>
+
+        <h2 id="hello-world">Hello World</h2>
+        <p>Variables and printing. Getting the absolute basics down. <code>fr_fr</code></p>
+        <CodeBlock code={HELLO_CODE} language="brl" filename="hello.brl" />
+
+        <h2 id="ifelse">Conditionals</h2>
+        <p>A simple grade evaluator that shows how to chain multiple logical checks utilizing BrainRot slang.</p>
+        <CodeBlock code={IFELSE_CODE} language="brl" filename="ifelse.brl" />
+
+        <h2 id="loops">Loops</h2>
+        <p>Starting the grand hustle with a classic for-loop structure. Keep grinding.</p>
+        <CodeBlock code={FOR_CODE} language="brl" filename="for.brl" />
 
         <h2 id="fibonacci">Fibonacci</h2>
         <p>Classic recursive Fibonacci sequence using <code>let_him_cook</code> and <code>take_this</code>.</p>

@@ -1,3 +1,7 @@
+"use client";
+
+import { useState, useCallback } from "react";
+import { Copy, Check } from "lucide-react";
 import { tokenizeBrl } from "@/lib/tokenizer";
 
 const KANAGAWA_CLASS_MAP: Record<string, string> = {
@@ -26,6 +30,18 @@ export const MacWindow = ({
   language = "brl",
   className = "",
 }: MacWindowProps): React.ReactElement => {
+  const [copied, setCopied] = useState(false);
+
+  const copyToClipboard = useCallback(async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable */
+    }
+  }, [code]);
+
   const lines = code.split("\n");
 
   return (
@@ -36,13 +52,25 @@ export const MacWindow = ({
       ].join(" ")}
     >
       {/* Title bar */}
-      <div className="flex items-center gap-2 px-5 py-3 bg-[#16161D] border-b border-[#2A2A37]">
-        <span className="w-3 h-3 rounded-full bg-[#FF5F57]" />
-        <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-        <span className="w-3 h-3 rounded-full bg-[#28C840]" />
-        <span className="flex-1 text-center text-xs font-mono text-[#727169] select-none">
+      <div className="flex items-center px-5 py-3 bg-[#16161D] border-b border-[#2A2A37]">
+        <div className="flex items-center gap-2">
+          <span className="w-3 h-3 rounded-full bg-[#FF5F57]" />
+          <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
+          <span className="w-3 h-3 rounded-full bg-[#28C840]" />
+        </div>
+        
+        <span className="flex-1 text-center text-xs font-mono text-[#727169] select-none ml-6">
           {filename}
         </span>
+        
+        <button
+          onClick={copyToClipboard}
+          className="flex items-center justify-center w-8 h-8 rounded-md transition-colors text-[#727169] hover:text-[#DCD7BA] hover:bg-white/5 cursor-pointer -mr-2"
+          aria-label="Copy code snippet"
+          title="Copy code"
+        >
+          {copied ? <Check size={14} strokeWidth={2.5} className="text-[#98BB6C]" /> : <Copy size={14} strokeWidth={1.75} />}
+        </button>
       </div>
 
       {/* Code body with line numbers */}

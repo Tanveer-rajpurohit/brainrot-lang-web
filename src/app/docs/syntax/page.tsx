@@ -11,32 +11,34 @@ const HEADINGS = [
 
 const STRUCTURE_CODE = `# Every program needs exactly one main() entry point
 let_him_cook main() {
-    # all executable code goes here
+    # execution starts here, start cooking
+    say_my_name("brainrot activated")
 }
 
-# Functions and globals can be defined outside main()
+# Global variables are accessible everywhere
 trust_me_bro GLOBAL_MAX = 100
 
+# Helper functions can be defined outside main()
 let_him_cook helper(x) {
     take_this x * 2
 }`;
 
 const EXPR_CODE = `let_him_cook main() {
-    # Arithmetic
-    trust_me_bro a = 2 + 3 * 4     # 14 (precedence)
+    # Basic arithmetic gives quick maths
+    trust_me_bro a = 2 + 3 * 4     # 14 (precedence respects standard rules)
     trust_me_bro b = (2 + 3) * 4   # 20
 
-    # Comparison
+    # Comparison returns boolean fr_fr or cap
     trust_me_bro big = a > b        # cap (false)
 
-    # Logical
-    trust_me_bro both = fr_fr && fr_fr   # fr_fr
+    # Logical operators combine truth
+    trust_me_bro both = fr_fr && cap     # cap
     trust_me_bro either = cap || fr_fr   # fr_fr
 
-    # Exponentiation
+    # Exponentiation for big numbers
     trust_me_bro sq = 2 ** 8  # 256
 
-    # Increment / decrement
+    # Increment / decrement (because we lazy)
     a++
     b--
 }`;
@@ -60,8 +62,8 @@ export default function SyntaxPage(): React.ReactElement {
 
         <h2 id="program-structure">Program Structure</h2>
         <p>
-          Every program must have exactly one <code>let_him_cook main()</code> as the entry point.
-          Global variables and helper functions may be defined outside <code>main()</code>.
+          Every program must have exactly one <code>let_him_cook main()</code> defined at the top level acting as the entry point. Execution begins automatically from the first line inside <code>main()</code>.
+          Variables and functions defined outside of <code>main()</code> act in the global scope and can be securely referenced from anywhere within the program.
         </p>
         <CodeBlock code={STRUCTURE_CODE} language="brl" filename="structure.brl" />
 

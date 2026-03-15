@@ -118,46 +118,45 @@ export default function KeywordsPage(): React.ReactElement {
         <h2 id="variables">Variables</h2>
         <p>
           Use <code>trust_me_bro</code> to declare a variable. BrainRot Lang is dynamically typed —
-          no type annotation needed. Variables are reassigned without the keyword.
+          no type annotation needed. Variables are block-scoped. They can be reassigned easily without repeating the keyword.
         </p>
         <CodeBlock code={VAR_CODE} language="brl" filename="variables.brl" />
 
         <h2 id="functions">Functions</h2>
         <p>
-          Define functions with <code>let_him_cook</code>. Functions are first-class values and
-          support closures. Every program needs a <code>let_him_cook main()</code> entry point.
-          Return values with <code>take_this</code>.
+          Define functions with <code>let_him_cook</code>. Functions are fully first-class citizens in BrainRot — they can be assigned to variables, passed as arguments, and returned from other functions.
+          They also support full lexical closures. Every program needs a <code>let_him_cook main()</code> entry point. Return values forcefully with <code>take_this</code>.
         </p>
         <CodeBlock code={FUNC_CODE} language="brl" filename="functions.brl" />
 
         <h2 id="conditionals">Conditionals</h2>
         <p>
-          <code>chat_is_this_real</code> is <code>if</code>, <code>wait_hold_up</code> is{" "}
-          <code>else if</code>, and <code>nah_bro</code> is <code>else</code>. You can chain as
-          many <code>wait_hold_up</code> branches as needed.
+          Control flow requires truthy or falsy evaluation. <code>chat_is_this_real</code> acts as an <code>if</code> statement, <code>wait_hold_up</code> provides an{" "}
+          <code>else if</code> fallback, and <code>nah_bro</code> acts as the final <code>else</code> logic. You can recursively chain as
+          many <code>wait_hold_up</code> branches as you want for complex conditions.
         </p>
         <CodeBlock code={IF_CODE} language="brl" filename="conditionals.brl" />
 
         <h2 id="loops">Loops</h2>
         <p>
-          <code>on_repeat</code> is a while loop. <code>run_it_back</code> is a C-style for loop
-          with init, condition, and update.
+          Don't stop the grind. <code>on_repeat</code> is a standard while loop that runs as long as the condition evaluates to true. <code>run_it_back</code> is a native C-style for loop
+          that requires three parts separated by semicolons: initialization, condition, and update step.
         </p>
         <CodeBlock code={WHILE_CODE} language="brl" filename="while.brl" />
         <CodeBlock code={FOR_CODE} language="brl" filename="for.brl" />
 
         <h2 id="literals">Literals</h2>
         <p>
-          BrainRot Lang supports integers, floats, strings, booleans (<code>fr_fr</code> /{" "}
-          <code>cap</code>), nil (<code>ghosted</code>), and arrays.
+          BrainRot Lang supports standard data types natively. Integers, floats, strings, booleans (<code>fr_fr</code> for true,{" "}
+          <code>cap</code> for false), the absence of a value (<code>ghosted</code> as nil), and dynamic arrays with mixed types are all natively supported.
         </p>
         <CodeBlock code={LITERALS_CODE} language="brl" filename="literals.brl" />
 
         <h2 id="control-flow">Control Flow</h2>
         <p>
-          Inside loops, use <code>mission_abort</code> to break out and <code>skip_this_one</code>{" "}
-          to continue to the next iteration. Use <code>take_this</code> to return from a function
-          (with or without a value).
+          Modify loop behavior directly from inside the block. Reach a point where you need to bail? Use <code>mission_abort</code> to immediately break out of the nearest enclosing loop. Just need to skip an iteration? Use <code>skip_this_one</code>{" "}
+          to natively continue right to the next cycle. Use <code>take_this</code> to return from a function
+          (with or without a given value).
         </p>
 
         <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-between">

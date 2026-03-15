@@ -225,7 +225,7 @@ export default function HomePage(): React.ReactElement {
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       {/* ── Navbar ── */}
-      <header className="fixed top-0 left-0 right-0 z-40 h-14 flex items-center justify-between px-6 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-xl">
+      <header className="fixed top-0 left-0 right-0 z-40 h-16 flex items-center justify-between px-6 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-xl">
         <Link href="/" className="flex items-center gap-2.5 font-semibold text-sm tracking-tight">
           <Brain size={18} strokeWidth={1.75} />
           BrainRot Lang
@@ -233,7 +233,7 @@ export default function HomePage(): React.ReactElement {
         <nav className="flex items-center gap-5">
           <Link
             href="/docs"
-            className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+            className="text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
           >
             Docs
           </Link>
@@ -241,15 +241,16 @@ export default function HomePage(): React.ReactElement {
             href="https://github.com/Tanveer-rajpurohit/brainrot-lang"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+            className="flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
           >
+            <Github size={16} strokeWidth={1.75} />
             GitHub
           </a>
           <ThemeToggle />
         </nav>
       </header>
 
-      <main className="pt-14">
+      <main className="pt-16">
         {/* ── Hero Section ── */}
         <section className="relative overflow-hidden">
           <div className="max-w-5xl mx-auto px-6 pt-24 pb-20 lg:pt-36 lg:pb-28">
