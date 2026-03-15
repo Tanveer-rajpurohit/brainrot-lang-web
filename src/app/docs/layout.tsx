@@ -34,7 +34,7 @@ export default function DocsLayout({ children }: DocsLayoutProps): React.ReactEl
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       {/* Navbar */}
       <header className="fixed top-0 left-0 right-0 z-40 h-14 flex items-center border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-xl">
-        <div className="w-[260px] shrink-0 flex items-center px-5 gap-2.5 border-r border-[var(--border)] h-full">
+        <div className="w-[300px] shrink-0 flex items-center px-5 gap-2.5 border-r border-[var(--border)] h-full">
           <Link href="/" className="flex items-center gap-2 font-semibold text-sm tracking-tight">
             <Brain size={17} strokeWidth={1.75} />
             BrainRot Lang
@@ -84,7 +84,7 @@ export default function DocsLayout({ children }: DocsLayoutProps): React.ReactEl
 
       <div className="flex pt-14">
         {/* Left sidebar */}
-        <aside className="hidden lg:flex flex-col fixed left-0 top-14 bottom-0 w-[260px] border-r border-[var(--border)]">
+        <aside className="hidden lg:flex flex-col fixed left-0 top-14 bottom-0 w-[300px] border-r border-[var(--border)]">
           <SearchButton onOpen={openSearch} />
           <div className="flex-1 overflow-y-auto">
             <Sidebar />
@@ -92,7 +92,7 @@ export default function DocsLayout({ children }: DocsLayoutProps): React.ReactEl
         </aside>
 
         {/* Content */}
-        <main className="flex-1 lg:ml-[260px] min-w-0 px-8 py-10">
+        <main className="flex-1 lg:ml-[300px] min-w-0 px-8 py-10">
           {children}
         </main>
       </div>

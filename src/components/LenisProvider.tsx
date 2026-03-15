@@ -12,8 +12,8 @@ export const LenisProvider = ({ children }: LenisProviderProps): React.ReactElem
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 0.6,
+      easing: (t: number) => 1 - Math.pow(1 - t, 4),
       touchMultiplier: 2,
     });
 

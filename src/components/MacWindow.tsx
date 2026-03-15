@@ -36,7 +36,7 @@ export const MacWindow = ({
       ].join(" ")}
     >
       {/* Title bar */}
-      <div className="flex items-center gap-2 px-4 py-3 bg-[#16161D] border-b border-[#2A2A37]">
+      <div className="flex items-center gap-2 px-5 py-3 bg-[#16161D] border-b border-[#2A2A37]">
         <span className="w-3 h-3 rounded-full bg-[#FF5F57]" />
         <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
         <span className="w-3 h-3 rounded-full bg-[#28C840]" />
@@ -46,15 +46,15 @@ export const MacWindow = ({
       </div>
 
       {/* Code body with line numbers */}
-      <div className="overflow-x-auto bg-[#1F1F28]">
+      <div className="overflow-x-auto bg-[#1F1F28] py-4">
         <table className="w-full border-collapse">
           <tbody>
             {lines.map((line, idx) => (
               <tr key={idx} className="hover:bg-white/[0.02]">
-                <td className="select-none text-right pr-4 pl-4 py-0 text-[#727169]/50 text-xs w-8 border-r border-[#2A2A37]/50 font-mono leading-[1.85]">
+                <td className="select-none text-right pr-4 pl-5 py-0 text-[#727169]/40 text-xs w-10 border-r border-[#2A2A37]/40 font-mono leading-[1.9]">
                   {idx + 1}
                 </td>
-                <td className="pl-4 pr-5 py-0 font-mono text-sm leading-[1.85]">
+                <td className="pl-5 pr-6 py-0 font-mono text-[13px] leading-[1.9] whitespace-pre">
                   {language === "brl" ? renderKanagawa(line) : <span>{line}</span>}
                 </td>
               </tr>
