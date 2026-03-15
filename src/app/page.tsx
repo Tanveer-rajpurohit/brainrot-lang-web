@@ -264,9 +264,9 @@ export default function HomePage(): React.ReactElement {
 
               <h1
                 data-hero
-                className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[0.92] opacity-0 max-w-3xl"
+                className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[0.92] opacity-0 max-w-3xl capitalize"
               >
-                The no-cap programming language
+                Brainrot programming language
               </h1>
 
               <p
