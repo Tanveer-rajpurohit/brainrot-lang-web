@@ -96,11 +96,11 @@ export default function ASTPage(): React.ReactElement {
         <p>Use the <code>ast</code> command to print the full tree for any source file:</p>
         <CodeBlock code={AST_OUTPUT} language="bash" filename="terminal" />
 
-        <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 flex justify-between">
-          <Link href="/docs/grammar" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white">
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-between">
+          <Link href="/docs/grammar" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]">
             ← Grammar
           </Link>
-          <Link href="/docs/errors" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white">
+          <Link href="/docs/errors" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]">
             Errors →
           </Link>
         </div>

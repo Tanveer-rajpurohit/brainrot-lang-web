@@ -69,7 +69,7 @@ export default function IntroductionPage(): React.ReactElement {
           and tree-walking interpretation.
         </p>
 
-        <div className="border border-black/10 dark:border-white/10 rounded-lg p-5 my-6 bg-black/[0.02] dark:bg-white/[0.02]">
+        <div className="border border-[var(--border)] rounded-lg p-5 my-6 bg-[var(--foreground)]/[0.02]">
           <p className="text-sm font-medium mb-2">Why an interpreter and not a compiler?</p>
           <p className="text-sm text-black/60 dark:text-white/60">
             BrainRot Lang uses a <strong>tree-walking interpreter</strong> — after the source code is
@@ -121,10 +121,10 @@ export default function IntroductionPage(): React.ReactElement {
           </li>
         </ol>
 
-        <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 flex justify-end">
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-end">
           <Link
             href="/docs/install"
-            className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white"
+            className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]"
           >
             Next: Install →
           </Link>

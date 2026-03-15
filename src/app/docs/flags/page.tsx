@@ -48,11 +48,11 @@ export default function FlagsPage(): React.ReactElement {
         <h2 id="usage">Usage</h2>
         <CodeBlock code={FLAGS_CODE} language="bash" filename="terminal" />
 
-        <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 flex justify-between">
-          <Link href="/docs/cli" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white">
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-between">
+          <Link href="/docs/cli" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]">
             ← Commands
           </Link>
-          <Link href="/docs/grammar" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white">
+          <Link href="/docs/grammar" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]">
             Grammar →
           </Link>
         </div>

@@ -93,8 +93,8 @@ export default function ExamplesPage(): React.ReactElement {
         <p>Pass arrays to functions and iterate with <code>run_it_back</code>.</p>
         <CodeBlock code={ARRAY_CODE} language="brl" filename="arrays.brl" />
 
-        <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 flex justify-end">
-          <Link href="/docs/cli" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white">
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-end">
+          <Link href="/docs/cli" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]">
             Next: CLI Commands →
           </Link>
         </div>

@@ -130,7 +130,7 @@ export default function CLIPage(): React.ReactElement {
 
         <CodeBlock code={RUN_EXAMPLE} language="bash" filename="terminal" />
 
-        <div className="border border-black/10 dark:border-white/10 rounded-lg p-4 my-4 bg-black/[0.02] dark:bg-white/[0.02]">
+        <div className="border border-[var(--border)] rounded-lg p-4 my-4 bg-[var(--foreground)]/[0.02]">
           <p className="text-sm">
             <strong>File format:</strong> BrainRot source files use the <code>.brl</code> extension.
             The file must contain a <code>let_him_cook main()</code> function as the entry point.
@@ -175,16 +175,16 @@ export default function CLIPage(): React.ReactElement {
 
         <CodeBlock code={BUILD_COMMANDS} language="bash" filename="terminal" />
 
-        <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 flex justify-between">
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-between">
           <Link
             href="/docs/examples"
-            className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white"
+            className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]"
           >
             ← Examples
           </Link>
           <Link
             href="/docs/flags"
-            className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white"
+            className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]"
           >
             Flags →
           </Link>

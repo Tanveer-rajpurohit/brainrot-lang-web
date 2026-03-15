@@ -292,10 +292,10 @@ export default function ErrorsPage(): React.ReactElement {
           <code>[PARSER ERRORS]</code> header in red.
         </p>
 
-        <div className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 flex justify-start">
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-start">
           <Link
             href="/docs/ast"
-            className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-black/25 dark:decoration-white/25 hover:decoration-black dark:hover:decoration-white"
+            className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]"
           >
             &larr; AST
           </Link>
