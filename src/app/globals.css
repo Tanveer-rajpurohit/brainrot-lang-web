@@ -105,60 +105,60 @@ body {
 }
 
 /* ── Docs Code — Light uses GitHub-like, dark uses kanagawa-inspired ── */
-.brl-keyword {
+.brt-keyword {
   color: #8250df;
 }
-.dark .brl-keyword {
+.dark .brt-keyword {
   color: #c4a7e7;
 }
 
-.brl-string {
+.brt-string {
   color: #0a6640;
 }
-.dark .brl-string {
+.dark .brt-string {
   color: #a3be8c;
 }
 
-.brl-number {
+.brt-number {
   color: #953800;
 }
-.dark .brl-number {
+.dark .brt-number {
   color: #e0a4b0;
 }
 
-.brl-comment {
+.brt-comment {
   color: #8b949e;
   font-style: italic;
 }
-.dark .brl-comment {
+.dark .brt-comment {
   color: #6b7280;
 }
 
-.brl-fn {
+.brt-fn {
   color: #0550ae;
 }
-.dark .brl-fn {
+.dark .brt-fn {
   color: #89b4fa;
 }
 
-.brl-operator {
+.brt-operator {
   color: #636c76;
 }
-.dark .brl-operator {
+.dark .brt-operator {
   color: #9ca0a9;
 }
 
-.brl-bool {
+.brt-bool {
   color: #cf6a00;
 }
-.dark .brl-bool {
+.dark .brt-bool {
   color: #fab387;
 }
 
-.brl-builtin {
+.brt-builtin {
   color: #0969da;
 }
-.dark .brl-builtin {
+.dark .brt-builtin {
   color: #89dceb;
 }
 

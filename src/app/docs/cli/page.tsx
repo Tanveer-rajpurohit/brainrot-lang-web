@@ -12,15 +12,15 @@ const HEADINGS = [
 ];
 
 const RUN_EXAMPLE = `# Run a BrainRot source file
-brainrot run hello.brl
-brainrot run examples/fibonacci.brl
+brainrot run hello.brt
+brainrot run examples/fibonacci.brt
 
 # Output appears directly in your terminal
 # Hello, world!
 # 0 1 1 2 3 5 8 13`;
 
 const TOKENS_EXAMPLE = `# Show the raw token stream from the Lexer
-brainrot tokens hello.brl
+brainrot tokens hello.brt
 
 # Example output:
 # Token{Type:FUNCTION_DECL, Literal:"let_him_cook"}
@@ -36,7 +36,7 @@ brainrot tokens hello.brl
 # Token{Type:EOF, Literal:""}`;
 
 const AST_EXAMPLE = `# Show the full Abstract Syntax Tree from the Parser
-brainrot ast hello.brl
+brainrot ast hello.brt
 
 # Example output (condensed):
 # Program
@@ -54,7 +54,7 @@ brainrot -h
 # Usage: brainrot <command> <file>
 #
 # Commands:
-#   run      Execute a .brl source file
+#   run      Execute a .brt source file
 #   tokens   Display the lexer token stream
 #   ast      Display the parsed AST
 #   help     Show this help message`;
@@ -72,7 +72,7 @@ GOOS=darwin GOARCH=amd64 go build -o brainrot main.go
 GOOS=linux GOARCH=amd64 go build -o brainrot main.go
 
 # Run without building
-go run main.go run examples/fibonacci.brl`;
+go run main.go run examples/fibonacci.brt`;
 
 export default function CLIPage(): React.ReactElement {
   return (
@@ -82,7 +82,7 @@ export default function CLIPage(): React.ReactElement {
 
         <p>
           The BrainRot Lang CLI is a single binary with four commands. Every command takes a{" "}
-          <code>.brl</code> source file as its argument.
+          <code>.brt</code> source file as its argument.
         </p>
 
         <h2 id="overview">Overview</h2>
@@ -99,18 +99,18 @@ export default function CLIPage(): React.ReactElement {
             <tbody>
               <tr>
                 <td><code className="font-semibold">run</code></td>
-                <td>Execute a <code>.brl</code> source file through the full pipeline</td>
-                <td><code>brainrot run hello.brl</code></td>
+                <td>Execute a <code>.brt</code> source file through the full pipeline</td>
+                <td><code>brainrot run hello.brt</code></td>
               </tr>
               <tr>
                 <td><code className="font-semibold">tokens</code></td>
                 <td>Print the Lexer&apos;s token stream — demonstrates Phase 1</td>
-                <td><code>brainrot tokens hello.brl</code></td>
+                <td><code>brainrot tokens hello.brt</code></td>
               </tr>
               <tr>
                 <td><code className="font-semibold">ast</code></td>
                 <td>Print the Parser&apos;s Abstract Syntax Tree — demonstrates Phase 2</td>
-                <td><code>brainrot ast hello.brl</code></td>
+                <td><code>brainrot ast hello.brt</code></td>
               </tr>
               <tr>
                 <td><code className="font-semibold">help</code></td>
@@ -132,7 +132,7 @@ export default function CLIPage(): React.ReactElement {
 
         <div className="border border-[var(--border)] rounded-lg p-4 my-4 bg-[var(--foreground)]/[0.02]">
           <p className="text-sm">
-            <strong>File format:</strong> BrainRot source files use the <code>.brl</code> extension.
+            <strong>File format:</strong> BrainRot source files use the <code>.brt</code> extension.
             The file must contain a <code>let_him_cook main()</code> function as the entry point.
           </p>
         </div>

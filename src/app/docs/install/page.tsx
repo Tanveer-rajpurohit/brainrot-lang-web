@@ -42,7 +42,7 @@ brainrot help
 # Usage: brainrot <command> <file>
 #
 # Commands:
-#   run      Execute a .brl source file
+#   run      Execute a .brt source file
 #   tokens   Display the lexer token stream
 #   ast      Display the parsed AST
 #   help     Show this help message`;

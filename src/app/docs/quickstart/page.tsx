@@ -14,7 +14,7 @@ const HELLO_BRL = `let_him_cook main() {
     say_my_name(x)
 }`;
 
-const RUN_CMD = `brainrot run hello.brl
+const RUN_CMD = `brainrot run hello.brt
 # Hello, BrainRot!
 # 42`;
 
@@ -26,8 +26,8 @@ export default function QuickstartPage(): React.ReactElement {
         <p>Write and run your first BrainRot program in under a minute.</p>
 
         <h2 id="first-program">First Program</h2>
-        <p>Create a file named <code>hello.brl</code> with the following content:</p>
-        <CodeBlock code={HELLO_BRL} language="brl" filename="hello.brl" />
+        <p>Create a file named <code>hello.brt</code> with the following content:</p>
+        <CodeBlock code={HELLO_BRL} language="brt" filename="hello.brt" />
 
         <h2 id="run-it">Run It</h2>
         <CodeBlock code={RUN_CMD} language="bash" filename="terminal" />

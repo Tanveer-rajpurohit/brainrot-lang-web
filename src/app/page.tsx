@@ -37,15 +37,15 @@ let_him_cook main() {
 }`;
 
 const KEYWORD_MAP = [
-  { brl: "trust_me_bro", std: "var", desc: "Variable declaration" },
-  { brl: "let_him_cook", std: "function", desc: "Function definition" },
-  { brl: "chat_is_this_real", std: "if", desc: "Conditional" },
-  { brl: "nah_bro", std: "else", desc: "Else branch" },
-  { brl: "run_it_back", std: "for", desc: "For loop" },
-  { brl: "take_this", std: "return", desc: "Return value" },
-  { brl: "say_my_name", std: "print", desc: "Print to stdout" },
-  { brl: "fr_fr", std: "true", desc: "Boolean true" },
-  { brl: "cap", std: "false", desc: "Boolean false" },
+  { brt: "trust_me_bro", std: "var", desc: "Variable declaration" },
+  { brt: "let_him_cook", std: "function", desc: "Function definition" },
+  { brt: "chat_is_this_real", std: "if", desc: "Conditional" },
+  { brt: "nah_bro", std: "else", desc: "Else branch" },
+  { brt: "run_it_back", std: "for", desc: "For loop" },
+  { brt: "take_this", std: "return", desc: "Return value" },
+  { brt: "say_my_name", std: "print", desc: "Print to stdout" },
+  { brt: "fr_fr", std: "true", desc: "Boolean true" },
+  { brt: "cap", std: "false", desc: "Boolean false" },
 ];
 
 const FEATURES = [
@@ -336,7 +336,7 @@ export default function HomePage(): React.ReactElement {
             </div>
 
             <div ref={editorWindowRef} className="opacity-0">
-              <MacWindow filename="primes.brl" code={EDITOR_CODE} language="brl" />
+              <MacWindow filename="primes.brt" code={EDITOR_CODE} language="brt" />
             </div>
           </div>
         </section>
@@ -396,9 +396,9 @@ export default function HomePage(): React.ReactElement {
                   </thead>
                   <tbody>
                     {KEYWORD_MAP.map((row) => (
-                      <tr key={row.brl} className="border-b last:border-b-0 border-[var(--border)] hover:bg-[var(--foreground)]/[0.02]">
+                      <tr key={row.brt} className="border-b last:border-b-0 border-[var(--border)] hover:bg-[var(--foreground)]/[0.02]">
                         <td className="px-5 py-2.5 font-mono font-semibold text-[#6f42c1] dark:text-[#957FB8]">
-                          {row.brl}
+                          {row.brt}
                         </td>
                         <td className="px-5 py-2.5 font-mono text-[var(--muted)]">
                           {row.std}
@@ -516,7 +516,7 @@ export default function HomePage(): React.ReactElement {
               Ready to cook?
             </h2>
             <p className="text-[var(--muted)] mb-8 max-w-md mx-auto">
-              Read the docs, explore the source, or just start writing .brl files.
+              Read the docs, explore the source, or just start writing .brt files.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link

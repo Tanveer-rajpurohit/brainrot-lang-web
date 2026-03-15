@@ -25,9 +25,9 @@ type MacWindowProps = {
 };
 
 export const MacWindow = ({
-  filename = "fibonacci.brl",
+  filename = "fibonacci.brt",
   code,
-  language = "brl",
+  language = "brt",
   className = "",
 }: MacWindowProps): React.ReactElement => {
   const [copied, setCopied] = useState(false);
@@ -83,7 +83,7 @@ export const MacWindow = ({
                   {idx + 1}
                 </td>
                 <td className="pl-5 pr-6 py-0 font-mono text-[13px] leading-[1.9] whitespace-pre">
-                  {language === "brl" ? renderKanagawa(line) : <span>{line}</span>}
+                  {language === "brt" ? renderKanagawa(line) : <span>{line}</span>}
                 </td>
               </tr>
             ))}

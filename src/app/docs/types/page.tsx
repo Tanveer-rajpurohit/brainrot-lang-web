@@ -61,7 +61,7 @@ export default function TypesPage(): React.ReactElement {
           </table>
         </div>
 
-        <CodeBlock code={TYPES_CODE} language="brl" filename="types.brl" />
+        <CodeBlock code={TYPES_CODE} language="brt" filename="types.brt" />
 
         <h2 id="type-coercion">Type Coercion</h2>
         <p>
@@ -75,7 +75,7 @@ export default function TypesPage(): React.ReactElement {
           Arrays are ordered collections created with bracket syntax. They support mixed types and
           integer indexing. Array bounds are checked at runtime.
         </p>
-        <CodeBlock code={ARRAY_CODE} language="brl" filename="arrays.brl" />
+        <CodeBlock code={ARRAY_CODE} language="brt" filename="arrays.brt" />
 
         <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-end">
           <Link href="/docs/examples" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]">

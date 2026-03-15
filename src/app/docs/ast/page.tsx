@@ -12,7 +12,7 @@ const AST_OUTPUT = `# Given this source:
 # trust_me_bro x = 42
 # say_my_name(x + 1)
 
-# brainrot ast example.brl outputs:
+# brainrot ast example.brt outputs:
 Program
 ├── VarStatement
 │   ├── Name: Identifier("x")

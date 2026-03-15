@@ -111,34 +111,34 @@ export default function ExamplesPage(): React.ReactElement {
 
         <h2 id="hello-world">Hello World</h2>
         <p>Variables and printing. Getting the absolute basics down. <code>fr_fr</code></p>
-        <CodeBlock code={HELLO_CODE} language="brl" filename="hello.brl" />
+        <CodeBlock code={HELLO_CODE} language="brt" filename="hello.brt" />
 
         <h2 id="ifelse">Conditionals</h2>
         <p>A simple grade evaluator that shows how to chain multiple logical checks utilizing BrainRot slang.</p>
-        <CodeBlock code={IFELSE_CODE} language="brl" filename="ifelse.brl" />
+        <CodeBlock code={IFELSE_CODE} language="brt" filename="ifelse.brt" />
 
         <h2 id="loops">Loops</h2>
         <p>Starting the grand hustle with a classic for-loop structure. Keep grinding.</p>
-        <CodeBlock code={FOR_CODE} language="brl" filename="for.brl" />
+        <CodeBlock code={FOR_CODE} language="brt" filename="for.brt" />
 
         <h2 id="fibonacci">Fibonacci</h2>
         <p>Classic recursive Fibonacci sequence using <code>let_him_cook</code> and <code>take_this</code>.</p>
-        <CodeBlock code={FIB_CODE} language="brl" filename="fibonacci.brl" />
+        <CodeBlock code={FIB_CODE} language="brt" filename="fibonacci.brt" />
 
         <h2 id="fizzbuzz">FizzBuzz</h2>
         <p>The canonical interview problem, BrainRot style.</p>
-        <CodeBlock code={FIZZBUZZ_CODE} language="brl" filename="fizzbuzz.brl" />
+        <CodeBlock code={FIZZBUZZ_CODE} language="brt" filename="fizzbuzz.brt" />
 
         <h2 id="closures">Closures</h2>
         <p>
           BrainRot functions capture their definition-time environment (closure). Here a counter
           factory returns a function that closes over a private <code>count</code> variable.
         </p>
-        <CodeBlock code={CLOSURE_CODE} language="brl" filename="closures.brl" />
+        <CodeBlock code={CLOSURE_CODE} language="brt" filename="closures.brt" />
 
         <h2 id="arrays">Array Operations</h2>
         <p>Pass arrays to functions and iterate with <code>run_it_back</code>.</p>
-        <CodeBlock code={ARRAY_CODE} language="brl" filename="arrays.brl" />
+        <CodeBlock code={ARRAY_CODE} language="brt" filename="arrays.brt" />
 
         <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-end">
           <Link href="/docs/cli" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]">

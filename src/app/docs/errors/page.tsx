@@ -180,8 +180,8 @@ export default function ErrorsPage(): React.ReactElement {
           grammar. The parser uses error recovery — it continues parsing after
           an error to find additional issues in a single run.
         </p>
-        <CodeBlock code={PARSER_ERR} language="brl" filename="missing-brace.brl" />
-        <CodeBlock code={PARSER_ERR_2} language="brl" filename="bad-for-init.brl" />
+        <CodeBlock code={PARSER_ERR} language="brt" filename="missing-brace.brt" />
+        <CodeBlock code={PARSER_ERR_2} language="brt" filename="bad-for-init.brt" />
 
         <h2 id="runtime-errors">Runtime Errors</h2>
         <p>
@@ -190,22 +190,22 @@ export default function ErrorsPage(): React.ReactElement {
         </p>
 
         <h3>Undefined variable</h3>
-        <CodeBlock code={RUNTIME_UNDEFINED} language="brl" filename="undefined-var.brl" />
+        <CodeBlock code={RUNTIME_UNDEFINED} language="brt" filename="undefined-var.brt" />
 
         <h3>Variable redeclaration</h3>
-        <CodeBlock code={RUNTIME_REDECLARE} language="brl" filename="redeclare.brl" />
+        <CodeBlock code={RUNTIME_REDECLARE} language="brt" filename="redeclare.brt" />
 
         <h3>Missing main function</h3>
-        <CodeBlock code={RUNTIME_NO_MAIN} language="brl" filename="no-main.brl" />
+        <CodeBlock code={RUNTIME_NO_MAIN} language="brt" filename="no-main.brt" />
 
         <h3>Argument count mismatch</h3>
-        <CodeBlock code={RUNTIME_ARG_COUNT} language="brl" filename="arg-mismatch.brl" />
+        <CodeBlock code={RUNTIME_ARG_COUNT} language="brt" filename="arg-mismatch.brt" />
 
         <h3>Calling a non-function</h3>
-        <CodeBlock code={RUNTIME_NOT_FUNC} language="brl" filename="not-a-function.brl" />
+        <CodeBlock code={RUNTIME_NOT_FUNC} language="brt" filename="not-a-function.brt" />
 
         <h3>Array out of bounds</h3>
-        <CodeBlock code={RUNTIME_ARRAY} language="brl" filename="array-bounds.brl" />
+        <CodeBlock code={RUNTIME_ARRAY} language="brt" filename="array-bounds.brt" />
 
         <h2 id="cli-errors">CLI Errors</h2>
         <p>

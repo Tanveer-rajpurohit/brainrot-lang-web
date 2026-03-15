@@ -5,15 +5,15 @@ import { Copy, Check } from "lucide-react";
 import { tokenizeBrl } from "@/lib/tokenizer";
 
 const TOKEN_CLASS_MAP: Record<string, string> = {
-  keyword: "brl-keyword",
-  fn: "brl-fn",
-  string: "brl-string",
-  number: "brl-number",
-  comment: "brl-comment",
-  operator: "brl-operator",
+  keyword: "brt-keyword",
+  fn: "brt-fn",
+  string: "brt-string",
+  number: "brt-number",
+  comment: "brt-comment",
+  operator: "brt-operator",
   paren: "",
-  bool: "brl-bool",
-  builtin: "brl-builtin",
+  bool: "brt-bool",
+  builtin: "brt-builtin",
   text: "",
 };
 
@@ -73,7 +73,7 @@ export const CodeBlock = ({
   const lines = code.split("\n");
   const label = title ?? filename ?? language;
   const isKanagawa = variant === "kanagawa";
-  const isBrl = language === "brl";
+  const isBrt = language === "brt";
   const classMap = isKanagawa ? KANAGAWA_CLASS_MAP : TOKEN_CLASS_MAP;
 
   return (
@@ -162,7 +162,7 @@ export const CodeBlock = ({
                       {idx + 1}
                     </td>
                     <td className="pl-4 pr-4 py-0">
-                      {isBrl ? renderTokens(line, classMap) : <span>{line}</span>}
+                      {isBrt ? renderTokens(line, classMap) : <span>{line}</span>}
                     </td>
                   </tr>
                 ))}
@@ -170,7 +170,7 @@ export const CodeBlock = ({
             </table>
           ) : (
             <div className="px-5 py-4">
-              {isBrl ? renderTokens(code, classMap) : <span>{code}</span>}
+              {isBrt ? renderTokens(code, classMap) : <span>{code}</span>}
             </div>
           )}
         </code>

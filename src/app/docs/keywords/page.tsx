@@ -120,14 +120,14 @@ export default function KeywordsPage(): React.ReactElement {
           Use <code>trust_me_bro</code> to declare a variable. BrainRot Lang is dynamically typed —
           no type annotation needed. Variables are block-scoped. They can be reassigned easily without repeating the keyword.
         </p>
-        <CodeBlock code={VAR_CODE} language="brl" filename="variables.brl" />
+        <CodeBlock code={VAR_CODE} language="brt" filename="variables.brt" />
 
         <h2 id="functions">Functions</h2>
         <p>
           Define functions with <code>let_him_cook</code>. Functions are fully first-class citizens in BrainRot — they can be assigned to variables, passed as arguments, and returned from other functions.
           They also support full lexical closures. Every program needs a <code>let_him_cook main()</code> entry point. Return values forcefully with <code>take_this</code>.
         </p>
-        <CodeBlock code={FUNC_CODE} language="brl" filename="functions.brl" />
+        <CodeBlock code={FUNC_CODE} language="brt" filename="functions.brt" />
 
         <h2 id="conditionals">Conditionals</h2>
         <p>
@@ -135,22 +135,22 @@ export default function KeywordsPage(): React.ReactElement {
           <code>else if</code> fallback, and <code>nah_bro</code> acts as the final <code>else</code> logic. You can recursively chain as
           many <code>wait_hold_up</code> branches as you want for complex conditions.
         </p>
-        <CodeBlock code={IF_CODE} language="brl" filename="conditionals.brl" />
+        <CodeBlock code={IF_CODE} language="brt" filename="conditionals.brt" />
 
         <h2 id="loops">Loops</h2>
         <p>
           Don't stop the grind. <code>on_repeat</code> is a standard while loop that runs as long as the condition evaluates to true. <code>run_it_back</code> is a native C-style for loop
           that requires three parts separated by semicolons: initialization, condition, and update step.
         </p>
-        <CodeBlock code={WHILE_CODE} language="brl" filename="while.brl" />
-        <CodeBlock code={FOR_CODE} language="brl" filename="for.brl" />
+        <CodeBlock code={WHILE_CODE} language="brt" filename="while.brt" />
+        <CodeBlock code={FOR_CODE} language="brt" filename="for.brt" />
 
         <h2 id="literals">Literals</h2>
         <p>
           BrainRot Lang supports standard data types natively. Integers, floats, strings, booleans (<code>fr_fr</code> for true,{" "}
           <code>cap</code> for false), the absence of a value (<code>ghosted</code> as nil), and dynamic arrays with mixed types are all natively supported.
         </p>
-        <CodeBlock code={LITERALS_CODE} language="brl" filename="literals.brl" />
+        <CodeBlock code={LITERALS_CODE} language="brt" filename="literals.brt" />
 
         <h2 id="control-flow">Control Flow</h2>
         <p>

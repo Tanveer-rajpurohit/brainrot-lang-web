@@ -65,7 +65,7 @@ export default function SyntaxPage(): React.ReactElement {
           Every program must have exactly one <code>let_him_cook main()</code> defined at the top level acting as the entry point. Execution begins automatically from the first line inside <code>main()</code>.
           Variables and functions defined outside of <code>main()</code> act in the global scope and can be securely referenced from anywhere within the program.
         </p>
-        <CodeBlock code={STRUCTURE_CODE} language="brl" filename="structure.brl" />
+        <CodeBlock code={STRUCTURE_CODE} language="brt" filename="structure.brt" />
 
         <h2 id="expressions">Expressions</h2>
         <p>
@@ -73,7 +73,7 @@ export default function SyntaxPage(): React.ReactElement {
           precedence follows the standard order (exponentiation → multiply/divide → add/subtract →
           comparison → logical AND → logical OR).
         </p>
-        <CodeBlock code={EXPR_CODE} language="brl" filename="expressions.brl" />
+        <CodeBlock code={EXPR_CODE} language="brt" filename="expressions.brt" />
 
         <h2 id="operators">Operators</h2>
         <div className="overflow-x-auto my-4">
@@ -93,7 +93,7 @@ export default function SyntaxPage(): React.ReactElement {
 
         <h2 id="comments">Comments</h2>
         <p>BrainRot Lang supports single-line comments using the <code>#</code> character.</p>
-        <CodeBlock code={COMMENT_CODE} language="brl" filename="comments.brl" />
+        <CodeBlock code={COMMENT_CODE} language="brt" filename="comments.brt" />
 
         <div className="mt-10 pt-6 border-t border-[var(--border)] flex justify-end">
           <Link href="/docs/types" className="inline-flex items-center gap-2 font-medium text-sm underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--foreground)]">

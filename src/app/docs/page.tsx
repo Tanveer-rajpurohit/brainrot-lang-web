@@ -20,7 +20,7 @@ const HELLO_CODE = `let_him_cook main() {
     }
 }`;
 
-const PIPELINE_ASCII = `Source Code (.brl)
+const PIPELINE_ASCII = `Source Code (.brt)
        │
        ▼
 ┌─────────────┐
@@ -101,7 +101,7 @@ export default function IntroductionPage(): React.ReactElement {
           uses conditional logic:
         </p>
 
-        <CodeBlock code={HELLO_CODE} language="brl" filename="hello.brl" />
+        <CodeBlock code={HELLO_CODE} language="brt" filename="hello.brt" />
 
         <h3 id="how-it-works">How It Works</h3>
 
