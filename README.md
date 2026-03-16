@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BrainRot Lang — Web
 
-## Getting Started
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?style=flat&logo=tailwindcss)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat)]()
 
-First, run the development server:
+The official website and documentation for **BrainRot Lang** — a fully functional interpreted programming language where every keyword is an internet meme.
+
+Built with Next.js 15, TypeScript, Tailwind CSS 4, and GSAP animations.
+
+---
+
+## What's on the Site
+
+| Page | Description |
+|---|---|
+| `/` | Landing page — hero, live code preview, feature grid, keyword table, install guide |
+| `/docs` | Full language documentation |
+| `/docs/quickstart` | Get up and running in 5 minutes |
+| `/docs/syntax` | All syntax rules and constructs |
+| `/docs/keywords` | Complete keyword reference |
+| `/docs/types` | Data types (numbers, strings, booleans, null) |
+| `/docs/grammar` | Formal grammar of the language |
+| `/docs/ast` | AST node reference |
+| `/docs/cli` | CLI commands (`run`, `tokens`, `ast`, `help`) |
+| `/docs/install` | Installation guide for Windows, Mac, Linux |
+| `/docs/examples` | Example programs |
+| `/docs/errors` | Error reference |
+| `/docs/flags` | CLI flags reference |
+
+---
+
+## Tech Stack
+
+- **Next.js 15** (App Router, TypeScript)
+- **Tailwind CSS 4**
+- **GSAP** + ScrollTrigger — scroll-driven animations
+- **Lucide React** — icons
+- Light / Dark mode — CSS variable-based theming
+
+---
+
+## Local Development
 
 ```bash
+# Clone
+git clone https://github.com/Tanveer-rajpurohit/brainrot-lang.git
+cd brainrot-lang/brainrot-lang-web
+
+# Install dependencies
+npm install
+
+# Run dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build & Deploy
 
-## Learn More
+```bash
+# Production build
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+# Start production server
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The site is designed to deploy on **Vercel** — push to main and it deploys automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+brainrot-lang-web/
+├── src/
+│   └── app/
+│       ├── page.tsx              ← Landing page
+│       ├── layout.tsx            ← Root layout + fonts
+│       ├── globals.css           ← CSS variables (light/dark theme)
+│       └── docs/
+│           ├── page.tsx          ← Docs index
+│           ├── layout.tsx        ← Docs sidebar layout
+│           ├── quickstart/
+│           ├── syntax/
+│           ├── keywords/
+│           ├── types/
+│           ├── grammar/
+│           ├── ast/
+│           ├── cli/
+│           ├── install/
+│           ├── examples/
+│           ├── errors/
+│           └── flags/
+├── components/
+│   ├── MacWindow.tsx             ← Animated Mac-style code window
+│   └── ThemeToggle.tsx           ← Light/dark toggle
+├── lib/                          ← Shared utilities
+├── public/                       ← Static assets
+└── next.config.ts
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Related
+
+- [BrainRot Lang (compiler)](https://github.com/Tanveer-rajpurohit/brainrot-lang) — the Go interpreter and CLI
+- [VS Code Extension](https://github.com/Tanveer-rajpurohit/brainrot-lang) — syntax highlighting for `.brt` files
+
+---
+
+## License
+
+MIT — built with love and sigma rizz.
